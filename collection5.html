@@ -1,0 +1,132 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>夕月の湯</title>
+<link href="css/reset.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<!--jQuery本体-->
+<script src="js/jquery-1.11.2.min.js"></script>
+
+<!--ready関数-->
+<script>
+$(function(){
+
+
+});
+</script>
+
+</head>
+
+<body class="works-page">
+<header class="cohero">
+  <nav class="conav">
+    <ul class="conav-list" id="navList">
+        <li><a href="index.html">top</a></li>
+        <li><a href="about.html">about</a></li>
+      <li><a href="index.html#collection">collection</a></li>
+      
+    </ul>
+  </nav>
+</header>
+  
+<div class="collection2">
+  <header class="collection-header">
+    <h1>夕月の湯</h1>
+    <p>地域活性化のための銭湯WEBサイト</p>
+  </header>
+
+  <img src="img/tukinoyu1.png"alt="メイン画像" class="main-img">
+
+  <div class="info-boxes">
+    <div class="info-box">制作時間：18時間</div>
+    <div class="info-box">制作時期：2026.01</div>
+  </div>
+
+  <div class="labels">
+    <div class="label-button">コンバージョン</div>
+    <div class="description">地域活性化、店舗認知の拡大</div>
+
+    <div class="label-button">ペルソナ</div>
+    <div class="description">20代の若者向け</div>
+
+    <div class="label-button">デザイン</div>
+    <div class="description">親しみやすさを感じさせつつ銭湯のレトロな雰囲気を出す</div>
+  </div>
+
+  <!-- スライダー -->
+  <!-- <div class="slider-container">
+    <div class="slider">
+      <img src="img/chairshop1.png" alt="スライド1">
+      <img src="img/chairshop2.png" alt="スライド2">
+      <img src="img/chairshop3.png" alt="スライド3">
+    </div>
+    <div class="slider-buttons">
+      <button id="prev">←</button>
+      <button id="next">→</button>
+    </div>
+  </div> -->
+
+  <!-- TOPページスクショ表示 -->
+  <div class="scroll-box">
+    <img src="img/tukinoyu.png" alt="トップページスクリーンショット">
+  </div>
+</div>
+</body>
+<footer class="footer">
+  <p>©2025 Takatsuka Yuna</p>
+  <img src="img/footer.png" alt="リーフアイコン" class="footer-icon">
+</footer>
+
+
+ 
+
+  
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const targets = document.querySelectorAll('.fade-in');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    targets.forEach(target => observer.observe(target));
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+  const fadeTargets = document.querySelectorAll('.fade-in');
+  const fillTargets = document.querySelectorAll('.skill-fill');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // フェードイン
+        entry.target.classList.add('show');
+
+        // グラフが対象ならアニメーション開始
+        if (entry.target.classList.contains('skill-fill')) {
+          const percent = entry.target.dataset.percent;
+          entry.target.style.setProperty('--target-width', percent);
+          entry.target.classList.add('animate');
+        }
+      }
+    });
+  }, {
+    threshold: 0.3
+  });
+
+  [...fadeTargets, ...fillTargets].forEach(el => observer.observe(el));
+});
+
+</script>
+
+</body>
+
+</html>

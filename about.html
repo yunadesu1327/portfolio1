@@ -1,0 +1,195 @@
+<!DOCTYPE HTML>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>about</title>
+<link href="css/reset.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<!--jQuery本体-->
+<script src="js/jquery-1.11.2.min.js"></script>
+
+<!--ready関数-->
+<script>
+$(function(){
+
+});
+</script>
+
+</head>
+
+<body>
+
+ 
+
+<header class="abouthero">
+  <nav class="aboutnav">
+    <div class="aboutlogo">
+      <h1>Who &ensp;&ensp;&ensp;&ensp;<span>I am?</span></h1>
+    </div>
+
+
+    <ul class="nav-list" id="navList">
+        <li><a href="index.html">top</a></li>
+        <li><a href="about.html">about</a></li>
+      <li><a href="index.html#collection" target="_blank">collection</a></li>
+
+    </ul>
+  </nav>
+</header>
+
+
+  <section class="profile">
+  <h2>Profile</h2>
+  <div class="profile-content fade-in">
+    <p>
+      私は自然・写真・ドライブ・動画づくり・サウナ・旅行が好きで、<br>
+      休日は外に出て景色を見たり、知らない街を探索し、<br>
+      目に映った瞬間を写真や動画として切り取っています。<br>
+      人の気持ちや空気の変化に自然と目が向くタイプで、<br>
+      相手が求めている雰囲気をそっと汲み取ることを心がけています。<br>
+      好きなものは深く調べて、とことんこだわる性格で、<br>
+      デザインでも世界観づくりや空気感の表現に活かしています。<br>
+      写真の持つ空気感を整えるのが好きで、<br>
+      その感覚をデザインにも取り入れています。
+    </p>
+  </div>
+
+  <!-- 白い円 -->
+  <div class="circle circle-left"></div>
+  <div class="circle circle-right"></div>
+</section>
+
+<section class="strengths-section">
+  <h2>My strengths</h2>
+  <div class="card-container">
+    <div class="card2">
+      <div class="number">1</div>
+      <p>写真撮影が私の強みです。必要な素材を自分の手で切り取り、デザインや作品にそのまま活かすことができるので、よりオリジナルで表現力のあるビジュアルを生み出せます。</p>
+    </div>
+    <div class="card2">
+      <div class="number">2</div>
+      <p>写真を効果的に“魅せる”デザインを得意としています。余白やレイアウト、質感選びを通じて写真が主役となるビジュアル表現ができます。</p>
+    </div>
+    <div class="card2">
+      <div class="number">3</div>
+      <p>私はチームで取り組む際に、メンバーの意見を整理し方向性をまとめることが得意です。全員が安心して力を発揮できる環境をつくり、成果につなげることが出来ます。</p>
+    </div>
+  </div>
+</section>
+
+</section>
+<section class="skills">
+  <h2 class="fade-in">Skill Graph</h2>
+
+  <div class="skill-item fade-in">
+    <p>HTML / CSS</p>
+    <div class="skill-bar">
+      <div class="skill-fill" data-percent="80%"></div>
+    </div>
+  </div>
+
+  <div class="skill-item fade-in">
+    <p>JavaScript</p>
+    <div class="skill-bar">
+      <div class="skill-fill" data-percent="50%"></div>
+    </div>
+  </div>
+
+  <div class="skill-item fade-in">
+    <p>Figma</p>
+    <div class="skill-bar">
+      <div class="skill-fill" data-percent="95%"></div>
+    </div>
+  </div>
+
+  <div class="skill-item fade-in">
+    <p>Illustrator</p>
+    <div class="skill-bar">
+      <div class="skill-fill" data-percent="85%"></div>
+    </div>
+  </div>
+
+    <div class="skill-item fade-in">
+    <p>Photoshop</p>
+    <div class="skill-bar">
+      <div class="skill-fill" data-percent="90%"></div>
+    </div>
+  </div>
+
+     <div class="skill-item fade-in">
+    <p>jQuery</p>
+    <div class="skill-bar">
+      <div class="skill-fill" data-percent="30%"></div>
+    </div>
+  </div>
+     <div class="skill-item fade-in">
+    <p>indesign</p>
+    <div class="skill-bar">
+      <div class="skill-fill" data-percent="20%"></div>
+    </div>
+  </div>
+     <div class="skill-item fade-in">
+    <p>vscoad</p>
+    <div class="skill-bar">
+      <div class="skill-fill" data-percent="85%"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>©2025 Takatsuka Yuna</p>
+  <img src="img/footer.png" alt="リーフアイコン" class="footer-icon">
+</footer>
+
+
+
+ 
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const targets = document.querySelectorAll('.fade-in');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    targets.forEach(target => observer.observe(target));
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+  const fadeTargets = document.querySelectorAll('.fade-in');
+  const fillTargets = document.querySelectorAll('.skill-fill');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        // フェードイン
+        entry.target.classList.add('show');
+
+        // グラフが対象ならアニメーション開始
+        if (entry.target.classList.contains('skill-fill')) {
+          const percent = entry.target.dataset.percent;
+          entry.target.style.setProperty('--target-width', percent);
+          entry.target.classList.add('animate');
+        }
+      }
+    });
+  }, {
+    threshold: 0.3
+  });
+
+  [...fadeTargets, ...fillTargets].forEach(el => observer.observe(el));
+});
+
+</script>
+
+
+</body>
+
+</html>
